@@ -66,7 +66,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_has_a_default_instance()
+    public function test_has_a_default_instance()
     {
         $cart = $this->getCart();
 
@@ -74,7 +74,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_have_multiple_instances()
+    public function test_can_have_multiple_instances()
     {
         $cart = $this->getCart();
 
@@ -87,7 +87,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_add_an_item()
+    public function test_can_add_an_item()
     {
         Event::fake();
 
@@ -101,7 +101,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_return_the_cartitem_of_the_added_item()
+    public function test_will_return_the_cartitem_of_the_added_item()
     {
         Event::fake();
 
@@ -116,7 +116,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_add_multiple_buyable_items_at_once()
+    public function test_can_add_multiple_buyable_items_at_once()
     {
         Event::fake();
 
@@ -130,7 +130,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_return_an_array_of_cartitems_when_you_add_multiple_items_at_once()
+    public function test_will_return_an_array_of_cartitems_when_you_add_multiple_items_at_once()
     {
         Event::fake();
 
@@ -146,7 +146,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_add_an_item_from_attributes()
+    public function test_can_add_an_item_from_attributes()
     {
         Event::fake();
 
@@ -160,7 +160,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_add_an_item_from_an_array()
+    public function test_can_add_an_item_from_an_array()
     {
         Event::fake();
 
@@ -174,7 +174,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_add_multiple_array_items_at_once()
+    public function test_can_add_multiple_array_items_at_once()
     {
         Event::fake();
 
@@ -191,7 +191,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_add_an_item_with_options()
+    public function test_can_add_an_item_with_options()
     {
         Event::fake();
 
@@ -215,7 +215,7 @@ class CartTest extends TestCase
      * @expectedException \InvalidArgumentException
      * @expectedExceptionMessage Please supply a valid identifier.
      */
-    public function it_will_validate_the_identifier()
+    public function test_will_validate_the_identifier()
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Please supply a valid identifier.');
@@ -229,7 +229,7 @@ class CartTest extends TestCase
      * @expectedException \InvalidArgumentException
      * @expectedExceptionMessage Please supply a valid name.
      */
-    public function it_will_validate_the_name()
+    public function test_will_validate_the_name()
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Please supply a valid name.');
@@ -243,7 +243,7 @@ class CartTest extends TestCase
      * @expectedException \InvalidArgumentException
      * @expectedExceptionMessage Please supply a valid quantity.
      */
-    public function it_will_validate_the_quantity()
+    public function test_will_validate_the_quantity()
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Please supply a valid quantity.');
@@ -257,7 +257,7 @@ class CartTest extends TestCase
      * @expectedException \InvalidArgumentException
      * @expectedExceptionMessage Please supply a valid price.
      */
-    public function it_will_validate_the_price()
+    public function test_will_validate_the_price()
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Please supply a valid price.');
@@ -267,7 +267,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_update_the_cart_if_the_item_already_exists_in_the_cart()
+    public function test_will_update_the_cart_if_the_item_already_exists_in_the_cart()
     {
         $cart = $this->getCart();
 
@@ -281,7 +281,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_keep_updating_the_quantity_when_an_item_is_added_multiple_times()
+    public function test_will_keep_updating_the_quantity_when_an_item_is_added_multiple_times()
     {
         $cart = $this->getCart();
 
@@ -296,7 +296,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_update_the_quantity_of_an_existing_item_in_the_cart()
+    public function test_can_update_the_quantity_of_an_existing_item_in_the_cart()
     {
         Event::fake();
 
@@ -313,7 +313,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_update_an_existing_item_in_the_cart_from_a_buyable()
+    public function test_can_update_an_existing_item_in_the_cart_from_a_buyable()
     {
         Event::fake();
 
@@ -330,7 +330,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_update_an_existing_item_in_the_cart_from_an_array()
+    public function test_can_update_an_existing_item_in_the_cart_from_an_array()
     {
         Event::fake();
 
@@ -350,7 +350,7 @@ class CartTest extends TestCase
      * @test
      * @expectedException \Gloudemans\Shoppingcart\Exceptions\InvalidRowIDException
      */
-    public function it_will_throw_an_exception_if_a_rowid_was_not_found()
+    public function test_will_throw_an_exception_if_a_rowid_was_not_found()
     {
         $this->expectException(\Gloudemans\Shoppingcart\Exceptions\InvalidRowIDException::class);
         $cart = $this->getCart();
@@ -361,7 +361,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_regenerate_the_rowid_if_the_options_changed()
+    public function test_will_regenerate_the_rowid_if_the_options_changed()
     {
         $cart = $this->getCart();
 
@@ -375,7 +375,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_add_the_item_to_an_existing_row_if_the_options_changed_to_an_existing_rowid()
+    public function test_will_add_the_item_to_an_existing_row_if_the_options_changed_to_an_existing_rowid()
     {
         $cart = $this->getCart();
 
@@ -389,7 +389,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_remove_an_item_from_the_cart()
+    public function test_can_remove_an_item_from_the_cart()
     {
         Event::fake();
 
@@ -406,7 +406,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_remove_the_item_if_its_quantity_was_set_to_zero()
+    public function test_will_remove_the_item_if_its_quantity_was_set_to_zero()
     {
         Event::fake();
 
@@ -423,7 +423,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_remove_the_item_if_its_quantity_was_set_negative()
+    public function test_will_remove_the_item_if_its_quantity_was_set_negative()
     {
         Event::fake();
 
@@ -440,7 +440,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_get_an_item_from_the_cart_by_its_rowid()
+    public function test_can_get_an_item_from_the_cart_by_its_rowid()
     {
         $cart = $this->getCart();
 
@@ -452,7 +452,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_get_the_content_of_the_cart()
+    public function test_can_get_the_content_of_the_cart()
     {
         $cart = $this->getCart();
 
@@ -466,7 +466,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_return_an_empty_collection_if_the_cart_is_empty()
+    public function test_will_return_an_empty_collection_if_the_cart_is_empty()
     {
         $cart = $this->getCart();
 
@@ -477,7 +477,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_include_the_tax_and_subtotal_when_converted_to_an_array()
+    public function test_will_include_the_tax_and_subtotal_when_converted_to_an_array()
     {
         $cart = $this->getCart();
 
@@ -512,7 +512,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_destroy_a_cart()
+    public function test_can_destroy_a_cart()
     {
         $cart = $this->getCart();
 
@@ -526,7 +526,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_get_the_total_price_of_the_cart_content()
+    public function test_can_get_the_total_price_of_the_cart_content()
     {
         $cart = $this->getCart();
 
@@ -538,7 +538,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_return_a_formatted_total()
+    public function test_can_return_a_formatted_total()
     {
         $cart = $this->getCart();
 
@@ -550,7 +550,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_search_the_cart_for_a_specific_item()
+    public function test_can_search_the_cart_for_a_specific_item()
     {
         $cart = $this->getCart();
 
@@ -568,7 +568,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_search_the_cart_for_multiple_items()
+    public function test_can_search_the_cart_for_multiple_items()
     {
         $cart = $this->getCart();
 
@@ -584,7 +584,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_search_the_cart_for_a_specific_item_with_options()
+    public function test_can_search_the_cart_for_a_specific_item_with_options()
     {
         $cart = $this->getCart();
 
@@ -602,7 +602,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_associate_the_cart_item_with_a_model_when_you_add_a_buyable()
+    public function test_will_associate_the_cart_item_with_a_model_when_you_add_a_buyable()
     {
         $cart = $this->getCart();
 
@@ -613,7 +613,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_associate_the_cart_item_with_a_model()
+    public function test_can_associate_the_cart_item_with_a_model()
     {
         $cart = $this->getCart();
 
@@ -631,7 +631,7 @@ class CartTest extends TestCase
      * @expectedException \Gloudemans\Shoppingcart\Exceptions\UnknownModelException
      * @expectedExceptionMessage The supplied model SomeModel does not exist.
      */
-    public function it_will_throw_an_exception_when_a_non_existing_model_is_being_associated()
+    public function test_will_throw_an_exception_when_a_non_existing_model_is_being_associated()
     {
         $this->expectException(\Gloudemans\Shoppingcart\Exceptions\UnknownModelException::class);
         $this->expectExceptionMessage('The supplied model SomeModel does not exist.');
@@ -643,7 +643,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_get_the_associated_model_of_a_cart_item()
+    public function test_can_get_the_associated_model_of_a_cart_item()
     {
         $cart = $this->getCart();
 
@@ -658,7 +658,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_calculate_the_subtotal_of_a_cart_item()
+    public function test_can_calculate_the_subtotal_of_a_cart_item()
     {
         $cart = $this->getCart();
 
@@ -670,7 +670,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_return_a_formatted_subtotal()
+    public function test_can_return_a_formatted_subtotal()
     {
         $cart = $this->getCart();
 
@@ -682,7 +682,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_calculate_tax_based_on_the_default_tax_rate_in_the_config()
+    public function test_can_calculate_tax_based_on_the_default_tax_rate_in_the_config()
     {
         $cart = $this->getCart();
 
@@ -694,7 +694,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_calculate_tax_based_on_the_specified_tax()
+    public function test_can_calculate_tax_based_on_the_specified_tax()
     {
         $cart = $this->getCart();
 
@@ -708,7 +708,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_return_the_calculated_tax_formatted()
+    public function test_can_return_the_calculated_tax_formatted()
     {
         $cart = $this->getCart();
 
@@ -720,7 +720,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_calculate_the_total_tax_for_all_cart_items()
+    public function test_can_calculate_the_total_tax_for_all_cart_items()
     {
         $cart = $this->getCart();
 
@@ -731,7 +731,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_return_formatted_total_tax()
+    public function test_can_return_formatted_total_tax()
     {
         $cart = $this->getCart();
 
@@ -742,7 +742,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_return_the_subtotal()
+    public function test_can_return_the_subtotal()
     {
         $cart = $this->getCart();
 
@@ -753,7 +753,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_return_formatted_subtotal()
+    public function test_can_return_formatted_subtotal()
     {
         $cart = $this->getCart();
 
@@ -764,7 +764,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_return_cart_formated_numbers_by_config_values()
+    public function test_can_return_cart_formated_numbers_by_config_values()
     {
         $this->setConfigFormat(2, ',', '');
 
@@ -783,7 +783,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_return_cartItem_formated_numbers_by_config_values()
+    public function test_can_return_cartItem_formated_numbers_by_config_values()
     {
         $this->setConfigFormat(2, ',', '');
 
@@ -802,7 +802,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_store_the_cart_in_a_database()
+    public function test_can_store_the_cart_in_a_database()
     {
         $this->artisan('migrate', [
             '--database' => 'testing',
@@ -813,10 +813,14 @@ class CartTest extends TestCase
         $cart = $this->getCart();
 
         $cart->add(new BuyableProduct);
+        $cart->setTax('027c91341fd5cf4d2579b49c4b6a90da', 19);
+        $cart->associate('027c91341fd5cf4d2579b49c4b6a90da', new ProductModel);
 
         $cart->store($identifier = 123);
 
-        $serialized = serialize($cart->content());
+        $serialized = json_encode($cart->content()->map(function (CartItem $cartItem) {
+            return $cartItem->toStorageArray();
+        })->toArray());
 
         $this->assertDatabaseHas('shoppingcart', ['identifier' => $identifier, 'instance' => 'default', 'content' => $serialized]);
 
@@ -828,7 +832,7 @@ class CartTest extends TestCase
      * @expectedException \Gloudemans\Shoppingcart\Exceptions\CartAlreadyStoredException
      * @expectedExceptionMessage A cart with identifier 123 was already stored.
      */
-    public function it_will_throw_an_exception_when_a_cart_was_already_stored_using_the_specified_identifier()
+    public function test_will_throw_an_exception_when_a_cart_was_already_stored_using_the_specified_identifier()
     {
         $this->expectException(\Gloudemans\Shoppingcart\Exceptions\CartAlreadyStoredException::class);
         $this->expectExceptionMessage('A cart with identifier 123 was already stored.');
@@ -850,7 +854,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_restore_a_cart_from_the_database()
+    public function test_can_restore_a_cart_from_the_database()
     {
         $this->artisan('migrate', [
             '--database' => 'testing',
@@ -861,6 +865,8 @@ class CartTest extends TestCase
         $cart = $this->getCart();
 
         $cart->add(new BuyableProduct);
+        $cart->setTax('027c91341fd5cf4d2579b49c4b6a90da', 19);
+        $cart->associate('027c91341fd5cf4d2579b49c4b6a90da', new ProductModel);
 
         $cart->store($identifier = 123);
 
@@ -871,6 +877,8 @@ class CartTest extends TestCase
         $cart->restore($identifier);
 
         $this->assertItemsInCart(1, $cart);
+        $this->assertEquals(1.90, $cart->get('027c91341fd5cf4d2579b49c4b6a90da')->tax);
+        $this->assertInstanceOf(ProductModel::class, $cart->get('027c91341fd5cf4d2579b49c4b6a90da')->model);
 
         $this->assertDatabaseMissing('shoppingcart', ['identifier' => $identifier, 'instance' => 'default']);
 
@@ -878,7 +886,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_just_keep_the_current_instance_if_no_cart_with_the_given_identifier_was_stored()
+    public function test_will_just_keep_the_current_instance_if_no_cart_with_the_given_identifier_was_stored()
     {
         $this->artisan('migrate', [
             '--database' => 'testing',
@@ -892,7 +900,7 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_can_calculate_all_values()
+    public function test_can_calculate_all_values()
     {
         $cart = $this->getCart();
 
@@ -915,12 +923,23 @@ class CartTest extends TestCase
     }
 
     /** @test */
-    public function it_will_destroy_the_cart_when_the_user_logs_out_and_the_config_setting_was_set_to_true()
+    public function test_will_destroy_the_cart_when_the_user_logs_out_and_the_config_setting_was_set_to_true()
     {
         $this->app['config']->set('cart.destroy_on_logout', true);
 
         $this->app->instance(SessionManager::class, Mockery::mock(SessionManager::class, function ($mock) {
-            $mock->shouldReceive('forget')->once()->with('cart');
+            $mock->shouldReceive('all')->once()->andReturn([
+                'cart.default' => 'default-cart',
+                'flash' => 'flash-data',
+                'cart.wishlist' => 'wishlist-cart',
+                'cart' => 'legacy-cart',
+            ]);
+
+            $mock->shouldReceive('forget')->once()->with([
+                'cart.default',
+                'cart.wishlist',
+                'cart',
+            ]);
         }));
 
         $user = Mockery::mock(Authenticatable::class);

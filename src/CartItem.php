@@ -196,7 +196,6 @@ class CartItem implements Arrayable, Jsonable
         $this->id       = $item->getBuyableIdentifier($this->options);
         $this->name     = $item->getBuyableDescription($this->options);
         $this->price    = $item->getBuyablePrice($this->options);
-        $this->priceTax = $this->price + $this->tax;
     }
 
     /**
@@ -211,7 +210,6 @@ class CartItem implements Arrayable, Jsonable
         $this->qty      = Arr::get($attributes, 'qty', $this->qty);
         $this->name     = Arr::get($attributes, 'name', $this->name);
         $this->price    = Arr::get($attributes, 'price', $this->price);
-        $this->priceTax = $this->price + $this->tax;
         $this->options  = new CartItemOptions(Arr::get($attributes, 'options', $this->options));
 
         $this->rowId = $this->generateRowId($this->id, $this->options->all());
@@ -241,6 +239,16 @@ class CartItem implements Arrayable, Jsonable
         $this->taxRate = $taxRate;
 
         return $this;
+    }
+
+    /**
+     * Get the tax rate.
+     *
+     * @return int|float
+     */
+    public function getTaxRate()
+    {
+        return $this->taxRate;
     }
 
     /**
@@ -305,6 +313,53 @@ class CartItem implements Arrayable, Jsonable
         $options = Arr::get($attributes, 'options', []);
 
         return new self($attributes['id'], $attributes['name'], $attributes['price'], $options);
+    }
+
+    /**
+     * Create a new instance from storage payload.
+     *
+     * @param array $attributes
+     * @return \Gloudemans\Shoppingcart\CartItem
+     */
+    public static function fromStorageArray(array $attributes)
+    {
+        $cartItem = new self(
+            $attributes['id'],
+            $attributes['name'],
+            $attributes['price'],
+            Arr::get($attributes, 'options', [])
+        );
+
+        $cartItem->setQuantity($attributes['qty']);
+
+        if (array_key_exists('taxRate', $attributes)) {
+            $cartItem->setTaxRate($attributes['taxRate']);
+        }
+
+        if (array_key_exists('associatedModel', $attributes) && !is_null($attributes['associatedModel'])) {
+            $cartItem->associate($attributes['associatedModel']);
+        }
+
+        return $cartItem;
+    }
+
+    /**
+     * Get the instance as a storage array.
+     *
+     * @return array
+     */
+    public function toStorageArray()
+    {
+        return [
+            'rowId' => $this->rowId,
+            'id' => $this->id,
+            'name' => $this->name,
+            'qty' => $this->qty,
+            'price' => $this->price,
+            'options' => $this->options->toArray(),
+            'taxRate' => $this->taxRate,
+            'associatedModel' => $this->associatedModel,
+        ];
     }
 
     /**

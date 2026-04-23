@@ -20,7 +20,7 @@ class CartItemTest extends TestCase
     }
 
     /** @test */
-    public function it_can_be_cast_to_an_array()
+    public function test_can_be_cast_to_an_array()
     {
         $cartItem = new CartItem(1, 'Some item', 10.00, ['size' => 'XL', 'color' => 'red']);
         $cartItem->setQuantity(2);
@@ -41,7 +41,7 @@ class CartItemTest extends TestCase
     }
 
     /** @test */
-    public function it_can_be_cast_to_json()
+    public function test_can_be_cast_to_json()
     {
         $cartItem = new CartItem(1, 'Some item', 10.00, ['size' => 'XL', 'color' => 'red']);
         $cartItem->setQuantity(2);

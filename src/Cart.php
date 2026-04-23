@@ -357,7 +357,9 @@ class Cart
         $this->getConnection()->table($this->getTableName())->insert([
             'identifier' => $identifier,
             'instance' => $this->currentInstance(),
-            'content' => serialize($content)
+            'content' => json_encode($content->map(function (CartItem $cartItem) {
+                return $cartItem->toStorageArray();
+            })->toArray())
         ]);
 
         $this->events->dispatch('cart.stored');
@@ -378,7 +380,7 @@ class Cart
         $stored = $this->getConnection()->table($this->getTableName())
             ->where('identifier', $identifier)->first();
 
-        $storedContent = unserialize($stored->content);
+        $storedContent = json_decode($stored->content, true) ?: [];
 
         $currentInstance = $this->currentInstance();
 
@@ -386,8 +388,10 @@ class Cart
 
         $content = $this->getContent();
 
-        foreach ($storedContent as $cartItem) {
-            $content->put($cartItem->rowId, $cartItem);
+        foreach ($storedContent as $rowId => $cartItem) {
+            $item = CartItem::fromStorageArray($cartItem);
+            $item->rowId = $rowId;
+            $content->put($item->rowId, $item);
         }
 
         $this->events->dispatch('cart.restored');
