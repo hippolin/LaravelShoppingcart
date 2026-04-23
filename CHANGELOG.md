@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.7.0
 
 ### Changed
 - 將 `CartItem` 的動態屬性寫入移除，避免 PHP 8.2+ 的 deprecation。
